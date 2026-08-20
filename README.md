@@ -1,5 +1,10 @@
 # langchain-erc8004
 
+[![CI](https://github.com/Conrad-sudo/langchain-erc8004/actions/workflows/ci.yml/badge.svg)](https://github.com/Conrad-sudo/langchain-erc8004/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/langchain-erc8004)](https://pypi.org/project/langchain-erc8004/)
+[![Python](https://img.shields.io/pypi/pyversions/langchain-erc8004)](https://pypi.org/project/langchain-erc8004/)
+[![License](https://img.shields.io/pypi/l/langchain-erc8004)](https://github.com/Conrad-sudo/langchain-erc8004/blob/main/LICENSE)
+
 LangChain tools for the [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) "Trustless
 Agents" registries — agent **identity**, **reputation**, and **validation** — usable by an
 EOA or by any smart-contract wallet (ERC-4337, ERC-7579, ERC-6900, Safe, or bespoke).
