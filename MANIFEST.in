@@ -1,0 +1,11 @@
+# Without this, setuptools' sdist falls back to legacy distutils defaults that
+# partially grab tests/test*.py -- but not conftest.py, web3_mocks.py or
+# tests/__init__.py -- shipping a tests directory that cannot actually run.
+#
+# None of these three are part of the installed package. The compiled contract
+# artifacts in abis/ are inputs to scripts/generate_abis.py, not runtime data:
+# langchain_erc8004/abis.py is generated from them and committed, and anyone
+# regenerating it is working from the git repository, not from an sdist.
+prune tests
+prune scripts
+prune abis

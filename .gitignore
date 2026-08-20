@@ -1,0 +1,33 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build artifacts
+*.egg-info/
+dist/
+build/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Env files (never commit secrets/keys)
+.env
+.env.*
+
+# Internal planning / dev-notes docs -- not part of the published package.
+# Also keeps ruff format --check from churning their embedded code snippets.
+langchain-erc8004.md
+release_runbook.md

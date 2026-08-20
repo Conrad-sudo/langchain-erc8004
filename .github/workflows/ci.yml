@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # A real .venv, because [tool.pyright] pins venvPath/venv to it. CI then
+      # runs the exact command the README gives a contributor, rather than a
+      # --pythonpath variant that could pass here while theirs fails.
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -e ".[dev]"
+      - run: .venv/bin/pyright
+
+  # Two suites are deliberately absent from CI:
+  #   - scripts/verify_networks.py talks to 48 public RPCs, and a third-party
+  #     endpoint being slow is not a reason to block a PR. Run it by hand when
+  #     the address table changes, and before every release.
+  #   - tests/live/ hits Base mainnet. Same reasoning; opt in with `-m live`.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -v

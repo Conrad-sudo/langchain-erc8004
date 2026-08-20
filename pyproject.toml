@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-erc8004"
+version = "0.1.0"
+description = "LangChain tools for the ERC-8004 agent identity, reputation, and validation registries: resolve agents, read attributed trust signals, and build registry writes as execution plans."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ email = "conrad.japhet@gmail.com" }]
+requires-python = ">=3.10"
+keywords = [
+    "langchain",
+    "erc8004",
+    "agent",
+    "identity",
+    "reputation",
+    "web3",
+    "ethereum",
+    "evm",
+    "a2a",
+    "mcp",
+    "trustless-agents",
+    "erc4337",
+    "smart-wallet",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "web3>=7.0",
+    "langchain-core>=0.3",
+    # Registration-file resolution (agentURI fetching) -- see resolution.py.
+    "requests>=2.31",
+    # Already guaranteed by langchain-core, but declared because toolkit.py
+    # imports pydantic directly: an undeclared import is a break waiting for
+    # the day that transitive dependency changes.
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+# ruff and pyright are pinned exactly, not floored: CI installs fresh on every
+# run, so an unpinned tool can fail a build on a commit that passed locally.
+dev = ["pytest>=8.0", "ruff==0.16.1", "pyright==1.1.411"]
+
+[project.urls]
+Repository = "https://github.com/Conrad-sudo/langchain-erc8004"
+Issues = "https://github.com/Conrad-sudo/langchain-erc8004/issues"
+
+[tool.setuptools.packages.find]
+include = ["langchain_erc8004*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# Live tests hit Base mainnet and Base Sepolia. Opt in with `-m live`.
+markers = ["live: runs against real RPC endpoints (opt-in, see tests/live/)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 95
+extend-exclude = [
+    # Generated from the canonical contract artifacts by
+    # scripts/generate_abis.py -- excluded so lint/format never churns it, and
+    # so a regeneration diff stays readable. Matches the sibling packages.
+    "langchain_erc8004/abis.py",
+    # `ruff format` rewrites Python snippets embedded in Markdown. The spec and
+    # README are prose, and their snippets are illustrative -- reformatting
+    # them is churn at best and a silent edit to someone's document at worst.
+    # Excluded explicitly rather than relying on .gitignore, which ruff only
+    # honours inside a git repository.
+    "*.md",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["langchain_erc8004", "tests", "scripts"]
+# Without these, `pyright` resolves imports against whichever interpreter is
+# first on PATH -- which is not the project venv, so every third-party import
+# reports as unresolved and 60-odd phantom errors bury any real one. pytest
+# masks it (see `pythonpath` above), so the gap only shows in the commands the
+# README asks a contributor to run.
+venvPath = "."
+venv = ".venv"
+# abis.py is excluded from ruff but deliberately still type-checked: its ABI
+# annotations are what let w3.eth.contract() accept these constants at all.
+exclude = ["**/__pycache__", ".venv"]
