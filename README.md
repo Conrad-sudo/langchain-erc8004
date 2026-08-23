@@ -618,29 +618,6 @@ it rather than assumed, since a caller-supplied validation registry need not sha
 - **Registry pairing is checked, not assumed.** A reputation registry bound to a different
   identity registry returns real-looking results about different agents.
 
-## Roadmap
-
-| Milestone | Scope | Status |
-|---|---|---|
-| M1 | Skeleton: ABIs, 48-chain table, client, version handshake | done |
-| M2 | `plans.py` — execution-plan machinery | done |
-| M3 | Identity reads | done |
-| M4 | Registration-file resolution + verification | done |
-| M5 | Reputation reads: attributed feedback, chunking, on-chain summary | done |
-| M6 | Client-side aggregation (`aggregate.py`) | done |
-| M7 | Reputation writes: feedback, ratings, revocations, responses | done |
-| M8 | Identity writes: register, URI, metadata, transfer | done |
-| M9 | Agent wallet: EIP-712 typed data, set/unset | done |
-| M10 | Live tests against Base mainnet and Ethereum Sepolia | done |
-| M11 | Validation module (opt-in) | done |
-| M12 | Docs and release | done |
-
-The plan through M6 was to publish reads only, on the grounds that reads are where the value is.
-They still are — but writes turned out to be where the *corrections* were, and several of them
-are not recoverable by reading the contracts. A transfer clears `agentWallet` (this package
-documented the opposite until a Sepolia broadcast settled it), `register()` mints to `msg.sender`
-through `_safeMint`, and agent ids start at 0. Shipping the whole surface is what made those
-findings possible.
 
 ## Running the tests
 
