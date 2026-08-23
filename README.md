@@ -9,7 +9,7 @@ LangChain tools for the [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) "Tru
 Agents" registries — agent **identity**, **reputation**, and **validation** — usable by an
 EOA or by any smart-contract wallet (ERC-4337, ERC-7579, ERC-6900, Safe, or bespoke).
 
-> **Status: 0.1.0.** Complete across identity, reputation and validation — 29 tools by default,
+> **Status: 0.1.1.** Complete across identity, reputation and validation — 29 tools by default,
 > 36 with a Validation Registry supplied. Read tools, write tools, registration-file resolution
 > with verified on-chain↔off-chain joins, and client-side aggregation. Exercised against Base
 > mainnet and broadcast against Ethereum Sepolia; see [Running the tests](#running-the-tests).
